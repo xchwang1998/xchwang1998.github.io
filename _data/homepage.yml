@@ -46,7 +46,7 @@ equipment:
 # 日期加引号；按从新到旧排列。不会自动推断或生成新的经历。
 news:
   - date: "2026.11"
-    text: I received the 2026 Wuhan University Graduate Academic Innovation Award.
+    text: I received the 2026 Wuhan University Graduate Academic Innovation Award (Second Prize).
   - date: "2026.10"
     text: 'My doctoral dissertation, “Research on LiDAR SLAM and Key Structural Parameter Extraction of Individual Trees in Forest Environments”, received the 2026 National Outstanding Doctoral Dissertation Award in LiDAR.'
   - date: "2026.09"
@@ -81,7 +81,7 @@ education:
     location: Shenyang, China
 awards:
   - date: "2026.11"
-    text: Wuhan University Graduate Academic Innovation Award.
+    text: Wuhan University Graduate Academic Innovation Award (Second Prize).
   - date: "2026.10"
     text: National Outstanding Doctoral Dissertation Award in LiDAR.
   - date: "2025.10"
