@@ -41,12 +41,12 @@ Google Scholar 地址只保留一个 user 参数；ORCID 使用 https://orcid.or
 
 ## 5. 页面外观和导航
 
-样式在 assets/css/academic.css；配色变量在首行。布局在 _layouts/academic.html，栏目在 _pages/about.md。首页有 About、Research、Publications、Education、Contact 导航。
+样式在 assets/css/academic.css，配色变量在首行。布局在 _layouts/academic.html，栏目在 _pages/about.md。导航依次为 About、News、Research、Education、Awards、Publications、Devices、Service、Contact。
 保留旧版的 /#-news、/#-publications、/#-educations 等锚点，以及 /about/ 和 /about.html 跳转，旧链接仍可使用。
 
-### Research Equipment 设备展示
+### Devices 设备展示
 
-在 `_data/homepage.yml` 的 `equipment` 列表中添加设备名称 `name` 和展示页地址 `url`。可选的 `id` 是首页锚点，须保持唯一。现有扫描仪保留 `#scanner`。设置 `equipment: []` 可同时隐藏小节和导航入口。
+在 `_data/homepage.yml` 的 `equipment` 列表中添加设备名称 `name` 和展示页地址 `url`。可用 `thumbnail` 指定名称左侧的缩略图，例如 `/images/handheld-scanner.webp`。可选的 `id` 是首页锚点，须保持唯一。设备小节使用 `#devices`，旧链接 `#equipment` 和 `#scanner` 仍然有效。设置 `equipment: []` 可同时隐藏小节和导航入口。
 
 扫描仪的英文界面在 `_pages/handheld.html`，交互逻辑在 `_includes/handheld/viewer.js`。点击设备名称后才会打开 `/my_handheld_LS/handheld_PLS.html`。查看器与模型在构建时合并为一个 HTML。
 

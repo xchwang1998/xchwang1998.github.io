@@ -56,6 +56,7 @@ schemas.each do |key, fields|
     if key == "links" || key == "equipment"
       link(item["url"], "#{key}[#{i}].url", generated: page_urls)
     end
+    link(item["thumbnail"], "equipment[#{i}].thumbnail") if key == "equipment"
     if item.key?("links")
       raise "#{key}[#{i}].links: expected a list" unless item["links"].is_a?(Array)
       item["links"].each do |entry|

@@ -1,13 +1,19 @@
 main:
   - title: About
     url: "/#about-me"
-  - title: Research
-    url: "/#research"
   - title: News
     url: "/#news"
-  - title: Publications
-    url: "/#publications"
+  - title: Research
+    url: "/#research"
   - title: Education
     url: "/#education"
+  - title: Awards
+    url: "/#awards"
+  - title: Publications
+    url: "/#publications"
+  - title: Devices
+    url: "/#devices"
+  - title: Service
+    url: "/#service"
   - title: Contact
     url: "/#contact"
