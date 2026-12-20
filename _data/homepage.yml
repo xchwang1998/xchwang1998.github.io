@@ -41,6 +41,7 @@ research:
 equipment:
   - name: Handheld dual-LiDAR scanner
     url: /my_handheld_LS/handheld_PLS.html
+    thumbnail: /images/handheld-scanner.webp
     id: scanner
 # 日期加引号；按从新到旧排列。不会自动推断或生成新的经历。
 news:
