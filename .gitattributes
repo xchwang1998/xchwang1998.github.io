@@ -1,0 +1,2 @@
+# Preserve the original HTML bytes and omit the embedded model from text diffs.
+/_includes/handheld/*.part binary

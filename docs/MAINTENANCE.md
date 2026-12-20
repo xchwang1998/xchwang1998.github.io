@@ -44,6 +44,12 @@ Google Scholar 地址只保留一个 user 参数；ORCID 使用 https://orcid.or
 样式在 assets/css/academic.css；配色变量在首行。布局在 _layouts/academic.html，栏目在 _pages/about.md。首页有 About、Research、Publications、Education、Contact 导航。
 保留旧版的 /#-news、/#-publications、/#-educations 等锚点，以及 /about/ 和 /about.html 跳转，旧链接仍可使用。
 
+### 手持扫描仪三维展示
+
+研究方向下方的设备入口在 `_pages/about.md`，缩略图为 `images/handheld-scanner.webp`。点击后才会打开 `/my_handheld_LS/handheld_PLS.html`。原 HTML 自带模型和查看器，访客无需安装软件。
+
+为适应上传大小限制，仓库用 `_includes/handheld/*.part` 保存原文件的连续字节。Jekyll 按 `_pages/handheld.html` 中的顺序将它们拼成一个 HTML。不要单独编辑分段或在分段之间添加空格。原始导出文件留在本机，不参与构建。更新模型时，在项目根目录运行 `python scripts/prepare_scanner.py`，然后一起提交新分段和生成的页面模板。重新导出后请同步更新缩略图和入口显示的文件大小。
+
 ## 6. 检查与发布
 
 在 GitHub 编辑后，建议提交到新分支并创建 Pull Request。
