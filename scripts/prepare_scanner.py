@@ -1,32 +1,30 @@
-"""Split the offline viewer for upload. Jekyll serves the joined HTML at its original URL."""
+"""Extract the embedded scanner from the offline export without importing its UI."""
+import base64
+import gzip
+import re
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 viewer = Path("my_handheld_LS/handheld_PLS.html")
-data = (root / viewer).read_bytes()
-if b"{{" in data or b"{%" in data or not data.lstrip().lower().startswith(b"<!doctype html"):
-    raise SystemExit("Expected a standalone HTML viewer without Liquid tags.")
-
-# Split on character boundaries, even when the viewer contains Chinese text.
-data.decode("utf-8")
+source = (root / viewer).read_bytes()
+match = re.search(rb'<script\b[^>]*\bid="packed"[^>]*>(.*?)</script>', source, re.S)
+if not match:
+    raise SystemExit('Expected a scanner export with an embedded "packed" model.')
+data = b"".join(match[1].split())
+if not gzip.decompress(base64.b64decode(data, validate=True)).startswith(b"glTF"):
+    raise SystemExit("Expected a gzip-compressed GLB model.")
 parts = root / "_includes/handheld"
 parts.mkdir(exist_ok=True)
 previous = {p for p in parts.glob("*.part") if p.stem.isdecimal()}
 tags = []
 size = 3_600_000
-offset = 0
-while offset < len(data):
-    end = min(offset + size, len(data))
-    while end < len(data) and data[end] & 0xC0 == 0x80:
-        end -= 1
+for offset in range(0, len(data), size):
     path = parts / f"{len(tags):02}.part"
-    path.write_bytes(data[offset:end])
-    offset = end
+    path.write_bytes(data[offset:offset + size])
     previous.discard(path)
     tags.append("{% include handheld/" + path.name + " -%}")
 
-header = f"---\nlayout: none\npermalink: /{viewer.as_posix()}\nsitemap: false\n---\n"
-(root / "_pages/handheld.html").write_bytes((header + "\n".join(tags) + "\n").encode("utf-8"))
+(parts / "model.html").write_bytes(("\n".join(tags) + "\n").encode("utf-8"))
 for path in previous:
     path.unlink()
-print(f"Prepared {len(tags)} parts for {len(data) / 1024**2:.1f} MiB of HTML.")
+print(f"Prepared {len(tags)} parts for the embedded scanner model.")

@@ -18,18 +18,16 @@ redirect_from:
   <span id="-researches" class="legacy-anchor" aria-hidden="true"></span>
   <div class="section-heading"><h2>Research Interests</h2><span class="section-number">01</span></div>
   <div class="research-grid">{% for item in profile.research %}<article class="research-item"><h3>{{ item.title | escape }}</h3><p>{{ item.description | escape }}</p></article>{% endfor %}</div>
-  <a id="scanner" class="scanner-preview" href="{{ '/my_handheld_LS/handheld_PLS.html' | relative_url }}" target="_blank" rel="noopener">
-    <img src="{{ '/images/handheld-scanner.webp' | relative_url }}" width="783" height="1000" loading="lazy" alt="Handheld scanner with one LiDAR sensor on top and another facing forward">
-    <div>
-      <h3>Handheld dual-LiDAR scanner</h3>
-      <p>My compact R3C / VM61 design pairs an upward-facing LiDAR with a forward-facing sensor.</p>
-      <span class="scanner-action">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>
-        View 3D model
-      </span>
-      <span class="scanner-note">25 MB · Opens in a new tab</span>
-    </div>
-  </a>
+</section>
+{% endif %}
+{% if profile.equipment.size > 0 %}
+<section id="equipment" class="section">
+  <div class="section-heading"><h2>Research Equipment</h2></div>
+  <ul class="equipment-list">
+    {% for device in profile.equipment %}
+    <li><a{% if device.id %} id="{{ device.id | escape }}"{% endif %} href="{{ device.url | relative_url | escape }}" target="_blank" rel="noopener">{{ device.name | escape }}</a></li>
+    {% endfor %}
+  </ul>
 </section>
 {% endif %}
 {% if profile.news.size > 0 %}

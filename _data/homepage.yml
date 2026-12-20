@@ -38,6 +38,10 @@ research:
     description: Individual tree segmentation and tree attribute estimation from 3D observations.
   - title: LiDAR Data Analysis
     description: Airborne and terrestrial laser scanning, point cloud classification, and forest remote sensing.
+equipment:
+  - name: Handheld dual-LiDAR scanner
+    url: /my_handheld_LS/handheld_PLS.html
+    id: scanner
 # 日期加引号；按从新到旧排列。不会自动推断或生成新的经历。
 news:
   - date: "2026.10"

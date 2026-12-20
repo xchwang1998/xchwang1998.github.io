@@ -23,6 +23,7 @@
       <nav aria-label="Main navigation">
         <a href="#about-me">About</a>
         {% if profile.research.size > 0 %}<a href="#research">Research</a>{% endif %}
+        {% if profile.equipment.size > 0 %}<a href="#equipment">Equipment</a>{% endif %}
         {% if site.data.publications.size > 0 %}<a href="#publications">Publications</a>{% endif %}
         {% if profile.education.size > 0 %}<a href="#education">Education</a>{% endif %}
         {% if profile.awards.size > 0 %}<a href="#awards">Awards</a>{% endif %}
