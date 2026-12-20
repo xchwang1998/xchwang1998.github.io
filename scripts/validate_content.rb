@@ -10,13 +10,13 @@ def required(hash, fields, context)
   fields.each { |field| raise "#{context}: missing #{field}" if hash[field].to_s.strip.empty? }
 end
 
-def link(value, context)
+def link(value, context, generated: [])
   return if value.nil? || value == ""
   raise "#{context}: expected a string URL" unless value.is_a?(String)
   if value.start_with?("/") && !value.start_with?("//")
     path = value.split(/[?#]/).first.delete_prefix("/")
     raise "#{context}: invalid local path" if path.split("/").include?("..")
-    raise "#{context}: missing file #{path}" unless File.file?(path)
+    raise "#{context}: missing file #{path}" unless File.file?(path) || generated.include?("/" + path)
   else
     uri = URI.parse(value)
     raise "#{context}: use an absolute https URL" unless uri.scheme == "https" && uri.host
@@ -38,18 +38,24 @@ if profile.key?("photo_width") || profile.key?("photo_height")
     raise "profile: #{key} must be a positive integer" unless profile[key].is_a?(Integer) && profile[key] > 0
   end
 end
+page_urls = Dir["_pages/*.{html,md}"].filter_map do |file|
+  header = File.read(file, encoding: "UTF-8").split(/^---\s*$/, 3)[1]
+  YAML.safe_load(header)["permalink"] if header
+end
 schemas = {
   "links" => %w[label url], "research" => %w[title description],
   "news" => %w[date text], "education" => %w[period institution department location],
   "awards" => %w[date text], "talks" => %w[date text],
-  "service" => %w[category title text]
+  "service" => %w[category title text], "equipment" => %w[name url]
 }
 schemas.each do |key, fields|
   items = profile.fetch(key, [])
   raise "#{key}: expected a list" unless items.is_a?(Array)
   items.each_with_index do |item, i|
     required(item, fields, "#{key}[#{i}]")
-    link(item["url"], "#{key}[#{i}].url") if key == "links"
+    if key == "links" || key == "equipment"
+      link(item["url"], "#{key}[#{i}].url", generated: page_urls)
+    end
     if item.key?("links")
       raise "#{key}[#{i}].links: expected a list" unless item["links"].is_a?(Array)
       item["links"].each do |entry|
