@@ -67,6 +67,7 @@ include:
   - _pages
   - files
 exclude:
+  - my_handheld_LS/handheld_PLS.html
   - docs/screenshot.png
   - docs/README-zh.md
   - docs/MAINTENANCE.md
