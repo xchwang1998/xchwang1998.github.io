@@ -1,3 +1,4 @@
 # Keep the compressed model out of text diffs.
 /_includes/handheld/*.part binary
+/_includes/handheld-camera/*.part binary
 /_includes/handheld/three-bundle.js linguist-vendored

@@ -48,9 +48,12 @@ Google Scholar 地址只保留一个 user 参数；ORCID 使用 https://orcid.or
 
 在 `_data/homepage.yml` 的 `equipment` 列表中添加设备名称 `name` 和展示页地址 `url`。可用 `thumbnail` 指定名称左侧的缩略图，例如 `/images/handheld-scanner.webp`。可选的 `id` 是首页锚点，须保持唯一。设备小节使用 `#devices`，旧链接 `#equipment` 和 `#scanner` 仍然有效。设置 `equipment: []` 可同时隐藏小节和导航入口。
 
-扫描仪的英文界面在 `_pages/handheld.html`，交互逻辑在 `_includes/handheld/viewer.js`。点击设备名称后才会打开 `/my_handheld_LS/handheld_PLS.html`。查看器与模型在构建时合并为一个 HTML。
+两台扫描仪共用 `_layouts/scanner.html` 的英文界面和 `_includes/handheld/viewer.js` 的交互逻辑。点击缩略图或名称后才加载相应的三维页面。初始视角由各页面的 `azimuth` 设置。
 
-更新扫描仪时，将同格式的离线 HTML 导出到本机 `my_handheld_LS/handheld_PLS.html`，在项目根目录运行 `python scripts/prepare_scanner.py`。脚本仅提取内嵌模型，保留网站的英文界面。提交 `_includes/handheld/` 下生成的 `.part` 分段和 `model.html`。不要手动编辑分段。
+- 双雷达扫描仪使用 `_pages/handheld.html`。更新本机的 `my_handheld_LS/handheld_PLS.html` 后，运行 `python scripts/prepare_scanner.py`，提交 `_includes/handheld/` 下生成的模型文件。
+- 雷达相机扫描仪使用 `_pages/handheld-camera.html`。运行 `python scripts/prepare_scanner.py --camera "整机预览文件的完整路径.html"`，提交 `_includes/handheld-camera/` 下生成的模型文件。
+
+两条命令都在项目根目录运行。脚本从离线 HTML 提取内嵌模型，生成 `.part` 分段和 `model.html`。外观变化时同步更新对应的缩略图。
 
 ## 6. 检查与发布
 
