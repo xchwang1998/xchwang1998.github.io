@@ -49,7 +49,7 @@ async function showScanner() {
   const size = bounds.getSize(new Scanner3D.Vector3());
   const radius = Math.max(size.x, size.y, size.z) / 2;
   const center = bounds.getCenter(new Scanner3D.Vector3());
-  center.z = 0.012; // Match the framing of the original scanner export.
+  if (stage.dataset.centerZ) center.z = Number(stage.dataset.centerZ);
   camera.near = radius * 0.006;
   camera.far = radius * 200;
   controls.minDistance = radius * 0.16;
