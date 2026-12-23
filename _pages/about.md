@@ -74,7 +74,7 @@ redirect_from:
       {% if device.sample %}
       <a class="device-sample" href="{{ device.sample.url | relative_url | escape }}" target="_blank" rel="noopener" aria-label="{{ device.sample.name | escape }} captured with the {{ device.name | escape }}">
         <img src="{{ device.sample.thumbnail | relative_url | escape }}" alt="" loading="lazy">
-        <span><small>Captured data</small><span class="device-name">{{ device.sample.name | escape }}</span></span>
+        <span class="device-name">{{ device.sample.name | escape }}</span>
       </a>
       {% endif %}
     </li>
