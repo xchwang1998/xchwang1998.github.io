@@ -69,8 +69,14 @@ redirect_from:
     <li>
       <a{% if device.id %} id="{{ device.id | escape }}"{% endif %} href="{{ device.url | relative_url | escape }}" target="_blank" rel="noopener">
         {% if device.thumbnail and device.thumbnail != '' %}<img src="{{ device.thumbnail | relative_url | escape }}" alt="" loading="lazy">{% endif %}
-        <span>{{ device.name | escape }}</span>
+        <span class="device-name">{{ device.name | escape }}</span>
       </a>
+      {% if device.sample %}
+      <a class="device-sample" href="{{ device.sample.url | relative_url | escape }}" target="_blank" rel="noopener" aria-label="{{ device.sample.name | escape }} captured with the {{ device.name | escape }}">
+        <img src="{{ device.sample.thumbnail | relative_url | escape }}" alt="" loading="lazy">
+        <span><small>Captured data</small><span class="device-name">{{ device.sample.name | escape }}</span></span>
+      </a>
+      {% endif %}
     </li>
     {% endfor %}
   </ul>

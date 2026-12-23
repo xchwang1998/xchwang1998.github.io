@@ -3848,6 +3848,8 @@ void main() {
 return {
   Scene: Ki, PerspectiveCamera: ut, WebGLRenderer: Er, ACESFilmicToneMapping: Ya,
   OrbitControls: Zr, PMREMGenerator: Zi, RoomEnvironment: $r, DirectionalLight: ji,
-  LoadingManager: ws, GLTFLoader: Kr, Vector3: I, Box3: Pt
+  LoadingManager: ws, GLTFLoader: Kr, Vector3: I, Box3: Pt,
+  BufferGeometry: Xt, BufferAttribute: dt, ShaderMaterial: un, Points: Ur,
+  Vector4: Xe, Matrix4: Le, LineSegments: Dr, LineBasicMaterial: Ts
 };
 })();

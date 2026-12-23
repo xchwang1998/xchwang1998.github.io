@@ -55,6 +55,10 @@ Google Scholar 地址只保留一个 user 参数；ORCID 使用 https://orcid.or
 
 两条命令都在项目根目录运行。脚本从离线 HTML 提取内嵌模型，生成 `.part` 分段和 `model.html`。外观变化时同步更新对应的缩略图。
 
+设备采集的数据放在该设备的 `sample` 字段中，填写 `name`、`url` 和 `thumbnail`。Office Room 与雷达相机扫描仪关联。点击示例后才会加载点云。两种查看器共用 `_includes/handheld/viewer.css`。
+
+更新同一办公室的漫游数据时，运行 `python scripts/prepare_office.py "办公室点云漫游.html的完整路径"`，提交 `_includes/office/` 下生成的分段和 `cloud.html`。脚本读取原网页内嵌的 XYZ、RGB 和点间距。房间的墙面、天花板和漫游范围在 `_includes/office/viewer.js` 中定义，更换采集场景时需相应调整。
+
 ## 6. 检查与发布
 
 在 GitHub 编辑后，建议提交到新分支并创建 Pull Request。
