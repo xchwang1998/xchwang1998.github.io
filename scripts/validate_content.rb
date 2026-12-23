@@ -57,6 +57,12 @@ schemas.each do |key, fields|
       link(item["url"], "#{key}[#{i}].url", generated: page_urls)
     end
     link(item["thumbnail"], "equipment[#{i}].thumbnail") if key == "equipment"
+    if key == "equipment" && item["sample"]
+      sample = item["sample"]
+      required(sample, %w[name url thumbnail], "equipment[#{i}].sample")
+      link(sample["url"], "equipment[#{i}].sample.url", generated: page_urls)
+      link(sample["thumbnail"], "equipment[#{i}].sample.thumbnail")
+    end
     if item.key?("links")
       raise "#{key}[#{i}].links: expected a list" unless item["links"].is_a?(Array)
       item["links"].each do |entry|

@@ -15,20 +15,29 @@
 @media(max-width:680px){.service-list{grid-template-columns:1fr}}
 
 .equipment-list { list-style: none; margin: 0; padding: 0; }
-.equipment-list li + li { margin-top: 12px; }
+.equipment-list li { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 36px; }
+.equipment-list li + li { margin-top: 16px; }
 .equipment-list a {
   display: inline-flex;
   align-items: center;
   gap: clamp(14px, 3vw, 24px);
   max-width: 100%;
   font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
 }
+.equipment-list .device-name { text-decoration: underline 1px; }
 .equipment-list img {
   flex: none;
   width: clamp(64px, 12vw, 96px);
   aspect-ratio: 4 / 5;
   object-fit: contain;
 }
-.equipment-list a:hover { text-decoration-thickness: 2px; }
+.equipment-list a:hover { text-decoration: none; }
+.equipment-list a:hover .device-name { text-decoration-thickness: 2px; }
+.equipment-list .device-sample { gap: 16px; }
+.device-sample img { width: clamp(100px, 12vw, 142px); aspect-ratio: 3 / 2; border-radius: 5px; }
+.device-sample small { display: block; font-size: .82rem; font-weight: 400; color: var(--muted); }
+@media (max-width: 1000px) {
+  .equipment-list li { align-items: flex-start; flex-direction: column; }
+  .equipment-list .device-sample { gap: clamp(14px, 3vw, 24px); }
+  .device-sample img { width: clamp(64px, 12vw, 96px); }
+}

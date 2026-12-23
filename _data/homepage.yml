@@ -47,6 +47,10 @@ equipment:
     url: /my_handheld_LS/handheld_lidar_camera.html
     thumbnail: /images/handheld-lidar-camera.webp
     id: lidar-camera
+    sample:
+      name: Office Room
+      url: /my_handheld_LS/office_point_cloud.html
+      thumbnail: /images/office-point-cloud.webp
 # 日期加引号；按从新到旧排列。不会自动推断或生成新的经历。
 news:
   - date: "2026.11"

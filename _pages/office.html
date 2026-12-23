@@ -1,0 +1,64 @@
+---
+layout: none
+title: Office Room
+permalink: /my_handheld_LS/office_point_cloud.html
+sitemap: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src data: blob:;">
+  <title>Office Room</title>
+  <style>
+    {% include handheld/viewer.css %}
+    {% include office/viewer.css %}
+  </style>
+</head>
+<body>
+  <main id="stage" aria-label="Office Room captured with the Handheld LiDAR-Camera scanner">
+    <div id="msg" role="status">Loading Office Room…</div>
+    <div id="pad" role="group" aria-label="Walk controls" hidden>
+      <button data-key="KeyQ" aria-label="Move down">Down</button>
+      <button data-key="KeyW" aria-label="Forward">↑</button>
+      <button data-key="KeyE" aria-label="Move up">Up</button>
+      <button data-key="KeyA" aria-label="Move left">←</button>
+      <button data-key="KeyS" aria-label="Backward">↓</button>
+      <button data-key="KeyD" aria-label="Move right">→</button>
+    </div>
+  </main>
+  <footer>
+    <div class="controls">
+      <nav aria-label="Camera controls">
+        <button id="reset">Reset</button>
+        <button data-view="all" aria-pressed="true">Overview</button>
+        <button data-view="top" aria-pressed="false">Top</button>
+        <button data-view="walk" aria-pressed="false">Walk</button>
+        <button id="spin" aria-pressed="false">Auto-rotate</button>
+        <button id="display" aria-controls="options" aria-expanded="false">Display</button>
+      </nav>
+      <div id="options" role="group" aria-label="Display options" hidden>
+        <label><input id="lid" type="checkbox" checked> Hide ceiling</label>
+        <label><input id="near" type="checkbox" checked> Hide near walls</label>
+        <label><input id="grid" type="checkbox"> Show grid</label>
+        <label for="size">Point size <output id="value" for="size">1.0×</output></label>
+        <input id="size" type="range" min="30" max="240" value="100" step="5">
+        <div id="zoom">
+          <button id="out" aria-label="Zoom out">−</button>
+          <button id="fit">Fit view</button>
+          <button id="in" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+    </div>
+    <p id="tip" aria-live="polite"></p>
+  </footer>
+  <script id="packed" type="application/octet-stream">
+    {% include office/cloud.html -%}
+  </script>
+  <script>
+    {% include handheld/three-bundle.js %}
+    {% include office/viewer.js %}
+  </script>
+</body>
+</html>
